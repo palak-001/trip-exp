@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 50 100% 95%;
+    --foreground: 0 0% 0%;
+
+    --card: 50 100% 95%;
+    --card-foreground: 0 0% 0%;
+
+    --popover: 50 100% 95%;
+    --popover-foreground: 0 0% 0%;
+
+    --primary: 220 90% 20%;
+    --primary-foreground: 50 100% 50%;
+
+    --secondary: 50 100% 50%;
+    --secondary-foreground: 0 0% 0%;
+
+    --muted: 45 30% 85%;
+    --muted-foreground: 0 0% 30%;
+
+    --accent: 0 85% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 85% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
+    --ring: 220 90% 20%;
+
+    --radius: 0px;
+
+    --neo-shadow: 4px 4px 0px 0px hsl(0 0% 0%);
+    --neo-shadow-lg: 6px 6px 0px 0px hsl(0 0% 0%);
+    --neo-shadow-hover: 8px 8px 0px 0px hsl(0 0% 0%);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-display);
+    background-image: url('/background.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .neo-card {
+    @apply border-[3px] border-foreground bg-card;
+    box-shadow: var(--neo-shadow);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .neo-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--neo-shadow-hover);
+  }
+  .neo-btn {
+    @apply border-[3px] border-foreground font-bold uppercase tracking-wider px-6 py-3 text-sm;
+    box-shadow: var(--neo-shadow);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+  .neo-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--neo-shadow-lg);
+  }
+  .neo-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+  .neo-input {
+    @apply border-[3px] border-foreground bg-background px-4 py-3 text-base font-medium;
+    font-family: var(--font-mono);
+    box-shadow: var(--neo-shadow);
+  }
+  .neo-input:focus {
+    outline: none;
+    box-shadow: var(--neo-shadow-lg);
+    transform: translate(-1px, -1px);
+  }
+  .font-mono-neo {
+    font-family: var(--font-mono);
+  }
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .receipt-texture {
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      hsl(0 0% 85%) 28px,
+      hsl(0 0% 85%) 29px
+    );
+  }
+}
